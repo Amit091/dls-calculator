@@ -1,6 +1,7 @@
 import { Button, InputNumber, Select, Tooltip } from 'antd';
 import { PlusOutlined, DeleteOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import type { Interruption } from '../types';
+import { normalizeCricketOvers } from '../utils/cricket';
 
 interface Props {
   interruptions: Interruption[];
@@ -56,7 +57,7 @@ export default function InterruptionForm({ interruptions, maxOvers, label = 'Int
                 max={maxOvers}
                 step={0.1}
                 value={intr.oversCompleted}
-                onChange={v => update(i, { oversCompleted: v ?? 0 })}
+                onChange={v => update(i, { oversCompleted: normalizeCricketOvers(v) ?? 0 })}
                 placeholder="e.g. 23.4"
                 className="w-28"
               />
@@ -82,7 +83,7 @@ export default function InterruptionForm({ interruptions, maxOvers, label = 'Int
                 max={maxOvers}
                 step={0.1}
                 value={intr.oversResumedWith}
-                onChange={v => update(i, { oversResumedWith: v ?? 0 })}
+                onChange={v => update(i, { oversResumedWith: normalizeCricketOvers(v) ?? 0 })}
                 placeholder="e.g. 20"
                 className="w-28"
               />
